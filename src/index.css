@@ -1,0 +1,150 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* URL Shortener Design System - Dark theme with orange accent */
+
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 95%;
+
+    --card: 240 9% 6%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 240 9% 6%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 5% 12%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 240 5% 12%;
+    --muted-foreground: 240 5% 55%;
+
+    --accent: 240 6% 15%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 64% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 7% 18%;
+    --input: 240 7% 18%;
+    --ring: 25 95% 53%;
+
+    --radius: 0.5rem;
+
+    /* Chart colors */
+    --chart-1: 25 95% 53%;
+    --chart-2: 339 81% 52%;
+    --chart-3: 46 92% 47%;
+    --chart-4: 16 87% 50%;
+    --chart-5: 0 72% 51%;
+
+    --sidebar-background: 240 10% 4%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 25 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 5% 12%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 240 7% 18%;
+    --sidebar-ring: 25 95% 53%;
+  }
+
+  .dark {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 95%;
+
+    --card: 240 9% 6%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 240 9% 6%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 5% 12%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 240 5% 12%;
+    --muted-foreground: 240 5% 55%;
+
+    --accent: 240 6% 15%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 64% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 7% 18%;
+    --input: 240 7% 18%;
+    --ring: 25 95% 53%;
+
+    --chart-1: 25 95% 53%;
+    --chart-2: 339 81% 52%;
+    --chart-3: 46 92% 47%;
+    --chart-4: 16 87% 50%;
+    --chart-5: 0 72% 51%;
+
+    --sidebar-background: 240 10% 4%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 25 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 5% 12%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 240 7% 18%;
+    --sidebar-ring: 25 95% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: "Inter", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+  }
+
+  code,
+  pre {
+    font-family: "Space Mono", monospace;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-orange-400 bg-clip-text text-transparent;
+  }
+
+  .gradient-border {
+    @apply relative;
+    background: linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+      linear-gradient(135deg, hsl(var(--primary)), hsl(var(--chart-4)))
+        border-box;
+    border: 1px solid transparent;
+  }
+
+  .glow-primary {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 1);
+  }
+
+  .glass {
+    @apply backdrop-blur-xl bg-card/50 border border-border/50;
+  }
+}
