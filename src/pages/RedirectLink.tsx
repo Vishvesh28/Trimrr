@@ -13,12 +13,14 @@ const RedirectLink = () => {
 
       try {
         const urlData = await getLongUrl(id);
-        
+
         if (urlData) {
           await storeClicks({
             id: urlData.id,
             originalUrl: urlData.original_url,
           });
+          // Redirect to the original URL
+          window.location.href = urlData.original_url;
         } else {
           // URL not found, redirect to home
           window.location.href = "/";
